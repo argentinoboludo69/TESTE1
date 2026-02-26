@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus objetivos do ano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-de-fundo: #1E1E1E;
+            --verde: #6FFF57;
+            --branco: #FFFFFF;
+            --botao-ativo: #3A375E;
+            --botao-inativo: rgba(58, 55, 94, 0.5);
+            --texto-fundo: rgba(58, 55, 94, 0.3);
+            --transicao: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cor-de-fundo);
+            color: var(--branco);
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .conteudo-principal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px; /* Reduzi para focar nos botões */
+            width: 100%;
+            gap: 2rem;
+        }
+
+        .titulo-principal {
+            text-align: left;
+            width: 100%;
+            font-size: clamp(24px, 5vw, 32px); /* Responsivo */
+            border-left: 4px solid var(--verde);
+            padding-left: 15px;
+        }
+
+        .titulo-principal span {
+            color: var(--verde);
+            animation: piscar 1s infinite;
+        }
+
+        @keyframes piscar {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .botoes {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden; /* Garante que as bordas arredondadas funcionem */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .botao {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--botao-inativo);
+            color: var(--branco);
+            border: none;
+            padding: 1.2em;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transicao);
+            border-bottom: 2px solid var(--cor-de-fundo);
+            text-align: left;
+            position: relative;
+        }
+
+        /* Removendo a borda do último botão */
+        .botao:last-child {
+            border-bottom: none;
+        }
+
+        .botao:hover {
+            background-color: var(--botao-ativo);
+            padding-left: 2rem; /* Efeito de deslocamento */
+            color: var(--verde);
+        }
+
+        /* Indicador visual de seleção */
+        .botao.ativo {
+            background-color: var(--botao-ativo);
+            border-left: 6px solid var(--verde);
+        }
+
+        /* Responsividade para telas maiores */
+        @media (min-width: 768px) {
+            .botoes {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+                background: transparent;
+                box-shadow: none;
+            }
+            
+            .botao {
+                flex: 1 1 calc(50% - 10px);
+                border-radius: 12px !important;
+                border: 2px solid var(--botao-ativo);
+                text-align: center;
+            }
+
+            .botao:hover {
+                padding-left: 1.2em;
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="conteudo-principal">
+        <h2 class="titulo-principal">Meus Objetivos do ano<span>_</span></h2>
+        
+        <nav class="botoes">
+            <button class="botao ativo">Cursos na Alura</button>
+            <button class="botao">Criar projetos em JS</button>
+            <button class="botao">Criar um portfólio</button>
+            <button class="botao">Atualizar currículo</button>
+        </nav>
+    </main>
+
+    <script>
+        // Pequena lógica para alternar o estado ativo visualmente
+        const botoes = document.querySelectorAll('.botao');
+        botoes.forEach(btn => {
+            btn.addEventListener('click', () => {
+                botoes.forEach(b => b.classList.remove('ativo'));
+                btn.classList.add('ativo');
+            });
+        });
+    </script>
+</body>
+
+</html>
